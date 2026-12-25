@@ -5,7 +5,8 @@
 // total par lot ; totaux ; observations ; cadres de signature).
 // Montants en formules (Total = Qté × PU, sous-totaux, TVA, TTC) : le
 // fichier reste juste si l'on modifie une quantité ou un prix dans Excel.
-// exceljs est chargé à la demande (navigateur) : rien au démarrage.
+// exceljs est chargé à la demande (navigateur) : rien au démarrage. Version navigateur demandée par son chemin : l'autre
+// tire unzipper et @aws-sdk, inutiles ici, et la construction échoue.
 
 import { COMPANY } from './company'
 import { LOGO_B64 } from '../logo'
@@ -84,7 +85,7 @@ function header(wb, ws, { logoId, lastCol, c, chantier, title }) {
 }
 
 export async function buildChiffrageWorkbook(c, chantier) {
-  const ExcelJS = (await import('exceljs')).default
+  const ExcelJS = (await import('exceljs/dist/exceljs.min.js')).default
   const wb = new ExcelJS.Workbook()
   wb.creator = COMPANY.nom
   wb.created = new Date()
